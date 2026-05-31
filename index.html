@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Feliz Cumpleaños Mi Amor</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blanco-hueso: #FDF8F4;
+            --rosa-pastel: #F9E4E4;
+            --rosa-viejo: #E8C4C8;
+            --lavanda: #E6E1F0;
+            --verde-menta: #D4E8E1;
+            --texto-principal: #5D4E4E;
+            --texto-suave: #8B7B7B;
+            --dorado-suave: #C9A96E;
+            --sombra-suave: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --sombra-media: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--blanco-hueso);
+            color: var(--texto-principal);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 20% 80%, var(--rosa-pastel) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, var(--lavanda) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, var(--verde-menta) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .corazones-flotantes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .corazon-flotante {
+            position: absolute;
+            color: var(--rosa-viejo);
+            font-size: 20px;
+            animation: flotar linear infinite;
+            opacity: 0.3;
+            user-select: none;
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(100vh) rotate(0deg) scale(0); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-10vh) rotate(360deg) scale(1.5); opacity: 0; }
+        }
+
+        .intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--rosa-pastel) 0%, var(--lavanda) 50%, var(--verde-menta) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1s ease, visibility 1s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .intro-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .intro-content {
+            text-align: center;
+            padding: 2rem;
+            animation: aparecerSuave 1.5s ease;
+        }
+
+        @keyframes aparecerSuave {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .intro-titulo {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: var(--texto-principal);
+            margin-bottom: 2rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+            line-height: 1.3;
+        }
+
+        .intro-titulo span {
+            display: block;
+            font-size: 1.2em;
+            color: var(--dorado-suave);
+        }
+
+        .boton-sorpresa {
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid var(--rosa-viejo);
+            padding: 1.2rem 2.5rem;
+            font-family: 'Quicksand', sans-serif;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            font-weight: 500;
+            color: var(--texto-principal);
+            backdrop-filter: blur(5px);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--sombra-suave);
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .boton-sorpresa:hover {
+            background: white;
+            box-shadow: var(--sombra-media);
+            transform: translateY(-3px);
+            border-color: var(--dorado-suave);
+            color: var(--dorado-suave);
+        }
+
+        .contenido-principal {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .seccion {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 2.5rem 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: var(--sombra-suave);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .seccion:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .seccion h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            text-align: center;
+            color: var(--texto-principal);
+            margin-bottom: 1.8rem;
+            font-weight: 700;
+        }
+
+        .spotify-container {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .spotify-container iframe {
+            border-radius: 15px;
+            box-shadow: var(--sombra-suave);
+            width: 100%;
+            max-width: 500px;
+            border: none;
+        }
+
+        .motivos-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .boton-motivo {
+            background: linear-gradient(135deg, var(--rosa-pastel), var(--lavanda));
+            border: 2px solid white;
+            padding: 1rem 2.5rem;
+            font-family: 'Quicksand', sans-serif;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            font-weight: 500;
+            color: var(--texto-principal);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--sombra-suave);
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .boton-motivo:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+            border-color: var(--dorado-suave);
+            background: linear-gradient(135deg, var(--lavanda), var(--rosa-pastel));
+        }
+
+        .boton-motivo .icono-corazon {
+            font-size: 1.3rem;
+            animation: latido 1.5s infinite;
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.25); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+
+        .frase-motivo {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            color: var(--texto-principal);
+            box-shadow: var(--sombra-suave);
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 500px;
+            width: 100%;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(232, 196, 200, 0.3);
+        }
+
+        .frase-motivo.nueva-frase {
+            animation: aparecerFrase 0.6s ease;
+        }
+
+        @keyframes aparecerFrase {
+            0% { opacity: 0; transform: scale(0.9) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .contador-clics {
+            font-size: 0.9rem;
+            color: var(--texto-suave);
+            font-style: italic;
+            margin-top: -0.5rem;
+            text-align: center;
+        }
+
+        .sobre-container {
+            display: flex;
+            justify-content: center;
+            perspective: 1200px;
+            margin: 1rem 0;
+        }
+
+        .sobre {
+            width: 100%;
+            max-width: 400px;
+            height: 280px;
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+
+        .sobre.abierto {
+            transform: rotateX(5deg);
+        }
+
+        .sobre-frente {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--rosa-pastel), var(--lavanda));
+            border-radius: 20px;
+            box-shadow: var(--sombra-media);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            transition: all 0.6s ease;
+            border: 2px solid rgba(255,255,255,0.6);
+            overflow: hidden;
+        }
+
+        .sobre.abierto .sobre-frente {
+            transform: rotateX(-120deg);
+            transform-origin: top;
+            opacity: 0;
+            z-index: 0;
+        }
+
+        .sobre-sello {
+            width: 70px;
+            height: 70px;
+            background: var(--rosa-viejo);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.2rem;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sobre-texto {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--texto-principal);
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .carta-papel {
+            position: absolute;
+            width: 90%;
+            height: 85%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--sombra-media);
+            padding: 2rem;
+            z-index: 1;
+            left: 5%;
+            top: 5%;
+            transform: translateY(20px) scale(0.95);
+            opacity: 0;
+            transition: all 0.6s ease 0.2s;
+            overflow-y: auto;
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 24px, #f0e6e6 25px);
+            font-family: 'Lora', serif;
+            line-height: 25px;
+            color: var(--texto-principal);
+        }
+
+        .sobre.abierto .carta-papel {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        .carta-papel h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--rosa-viejo);
+        }
+
+        .carta-papel p {
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .carta-papel .firma {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            text-align: right;
+            margin-top: 1.5rem;
+            color: var(--dorado-suave);
+        }
+
+        .carta-papel::-webkit-scrollbar {
+            width: 5px;
+        }
+        .carta-papel::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .carta-papel::-webkit-scrollbar-thumb {
+            background: var(--rosa-viejo);
+            border-radius: 10px;
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            padding: 0.5rem;
+        }
+
+        .foto-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--sombra-suave);
+            cursor: pointer;
+            aspect-ratio: 1 / 1;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: white;
+        }
+
+        .foto-item:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .foto-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .foto-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .foto-corazon {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            color: white;
+            font-size: 1.5rem;
+            z-index: 2;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .foto-item:hover .foto-corazon {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .foto-placeholder {
+            background: linear-gradient(135deg, var(--rosa-pastel), var(--lavanda));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            color: white;
+            width: 100%;
+            height: 100%;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--texto-suave);
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .seccion {
+                padding: 1.8rem 1.2rem;
+                border-radius: 25px;
+                margin-bottom: 2rem;
+            }
+            .galeria-grid {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                gap: 1rem;
+            }
+            .sobre { height: 240px; }
+            .carta-papel { padding: 1.5rem; }
+            .boton-sorpresa, .boton-motivo { padding: 0.9rem 2rem; font-size: 1rem; }
+            .frase-motivo { padding: 1.2rem 1.5rem; font-size: 1rem; }
+        }
+
+        @media (max-width: 480px) {
+            .galeria-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+            .seccion h2 { font-size: 1.8rem; }
+            .carta-papel h3 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="corazones-flotantes" id="corazonesContainer"></div>
+
+    <!-- PANTALLA DE BIENVENIDA -->
+    <div class="intro-screen" id="introScreen">
+        <div class="intro-content">
+            <h1 class="intro-titulo">
+                ¡Feliz Cumpleaños,<br>
+                <span>Mi Amor!</span> 🎉
+            </h1>
+            <button class="boton-sorpresa" id="btnSorpresa">
+                ¿Estás lista para tu sorpresa?
+            </button>
+        </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="contenido-principal">
+
+        <!-- MÚSICA -->
+        <div class="seccion" id="seccionMusica">
+            <h2>🎵 Nuestra Canción</h2>
+            <div class="spotify-container">
+                <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/1BMYGwfzGhWP5fpNg4rKSb?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <p style="text-align:center; margin-top:1rem; font-size:0.9rem; color: var(--texto-suave); font-style:italic;">
+                (Toca play para ambientar este momento especial ✨)
+            </p>
+        </div>
+
+        <!-- MOTIVOS -->
+        <div class="seccion" id="seccionMotivos">
+            <h2>💖 Un Motivo Por El Que Te Amo Hoy</h2>
+            <div class="motivos-container">
+                <button class="boton-motivo" id="btnMotivo">
+                    <span class="icono-corazon">💝</span>
+                    Descubre por qué te amo
+                </button>
+                <div class="frase-motivo" id="fraseMotivo">
+                    Presiona el botón para descubrirlo...
+                </div>
+                <div class="contador-clics" id="contadorClics">
+                    Has descubierto 0 motivos
+                </div>
+            </div>
+        </div>
+
+        <!-- CARTA -->
+        <div class="seccion" id="seccionCarta">
+            <h2>💌 Una Carta Para Ti</h2>
+            <p style="text-align:center; margin-bottom:1.5rem; color: var(--texto-suave);">
+                Toca el sobre para abrir tu carta...
+            </p>
+            <div class="sobre-container">
+                <div class="sobre" id="sobreCarta">
+                    <div class="sobre-frente">
+                        <div class="sobre-sello">💝</div>
+                        <span class="sobre-texto">Para ti, mi amor...</span>
+                    </div>
+                    <div class="carta-papel" id="cartaPapel">
+                        <h3>Mi Amada... 💕</h3>
+                        <p>En este día tan especial, quiero recordarte lo increíblemente afortunado que me siento de tenerte a mi lado. Cada momento contigo es un tesoro que guardo en lo más profundo de mi corazón.</p>
+                        <p>Tu sonrisa ilumina mis días más grises y tu amor me da fuerzas para seguir adelante. Eres esa melodía suave que calma mi alma y esa chispa que enciende mi felicidad.</p>
+                        <p>Hoy celebro tu vida, tu esencia, todo lo que eres. Deseo que este nuevo año esté lleno de sueños cumplidos, risas infinitas y todo el amor que mereces.</p>
+                        <p>Gracias por ser tú. Gracias por existir. Gracias por compartir tu vida conmigo.</p>
+                        <p class="firma">— Con todo mi amor,<br>Kistofeer 💫</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       <!-- SECCIÓN 4: GALERÍA DE FOTOS -->
+<div class="seccion" id="seccionGaleria">
+    <h2>📸 Nuestros Momentos</h2>
+    <div class="galeria-grid" id="galeriaGrid">
+        
+        <!-- Foto 1 -->
+        <div class="foto-item">
+            <img src="https://i.ibb.co/qL2KYnqb/Whats-App-Image-2026-05-30-at-11-56-15-PM.jpg" 
+                 alt="Nuestro momento 1"
+                 onerror="this.parentElement.innerHTML='<div class=\'foto-placeholder\'>🌸</div>'">
+            <span class="foto-corazon">❤️</span>
+        </div>
+        
+        <!-- Foto 2 -->
+        <div class="foto-item">
+            <img src="https://i.ibb.co/Ldt6gZ2h/Whats-App-Image-2026-05-30-at-11-56-33-PM.jpg" 
+                 alt="Nuestro momento 2"
+                 onerror="this.parentElement.innerHTML='<div class=\'foto-placeholder\'>💕</div>'">
+            <span class="foto-corazon">❤️</span>
+        </div>
+        
+        <!-- Foto 3 -->
+        <div class="foto-item">
+            <img src="https://i.ibb.co/1GPK6Zx9/Whats-App-Image-2026-05-30-at-11-57-47-PM.jpg" 
+                 alt="Nuestro momento 3"
+                 onerror="this.parentElement.innerHTML='<div class=\'foto-placeholder\'>✨</div>'">
+            <span class="foto-corazon">❤️</span>
+        </div>
+        
+        <!-- Foto 4 -->
+        <div class="foto-item">
+            <img src="https://i.ibb.co/BVHcFfHL/Whats-App-Image-2026-05-30-at-11-58-13-PM.jpg" 
+                 alt="Nuestro momento 4"
+                 onerror="this.parentElement.innerHTML='<div class=\'foto-placeholder\'>🫶</div>'">
+            <span class="foto-corazon">❤️</span>
+        </div>
+        
+        <!-- Foto 5 -->
+        <div class="foto-item">
+            <img src="https://i.ibb.co/bgbhMMDd/Whats-App-Image-2026-05-30-at-11-58-51-PM.jpg" 
+                 alt="Nuestro momento 5"
+                 onerror="this.parentElement.innerHTML='<div class=\'foto-placeholder\'>💖</div>'">
+            <span class="foto-corazon">❤️</span>
+        </div>
+        
+        <!-- Foto 6 -->
+        <div class="foto-item">
+            <img src="https://i.ibb.co/jvrdBV1p/Whats-App-Image-2026-05-31-at-12-03-39-AM.jpg" 
+                 alt="Nuestro momento 6"
+                 onerror="this.parentElement.innerHTML='<div class=\'foto-placeholder\'>💝</div>'">
+            <span class="foto-corazon">❤️</span>
+        </div>
+        
+    </div>
+    <p style="text-align:center; margin-top:1.5rem; font-size:0.9rem; color: var(--texto-suave); font-style:italic;">
+        Cada momento contigo es maravilloso ✨
+    </p>
+</div>
+
+        <div class="footer">
+            <p>Hecho con todo mi amor para ti 💗</p>
+            <p style="font-size:1rem;">— Feliz Cumpleaños —</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // ======= 1. PANTALLA DE BIENVENIDA =======
+            const introScreen = document.getElementById('introScreen');
+            const btnSorpresa = document.getElementById('btnSorpresa');
+            
+            btnSorpresa.addEventListener('click', function() {
+                introScreen.classList.add('fade-out');
+                setTimeout(() => {
+                    document.getElementById('seccionMusica').scrollIntoView({ 
+                        behavior: 'smooth' 
+                    });
+                }, 500);
+            });
+
+            // ======= 2. CARTA INTERACTIVA =======
+            const sobreCarta = document.getElementById('sobreCarta');
+            sobreCarta.addEventListener('click', function() {
+                this.classList.toggle('abierto');
+                if (this.classList.contains('abierto')) {
+                    setTimeout(() => {
+                        document.getElementById('cartaPapel').scrollIntoView({ 
+                            behavior: 'smooth', block: 'center'
+                        });
+                    }, 300);
+                }
+            });
+
+            // ======= 3. MOTIVOS =======
+            const btnMotivo = document.getElementById('btnMotivo');
+            const fraseMotivo = document.getElementById('fraseMotivo');
+            const contadorClics = document.getElementById('contadorClics');
+            
+            const frasesMotivos = [
+                "Porque tu sonrisa ilumina hasta mis días más oscuros ✨",
+                "Por cómo me miras, como si fuera la persona más especial del mundo 💫",
+                "Por la forma en que tu risa se convierte en mi sonido favorito 🎶",
+                "Por la forma tan linda en la que me amas 💖",
+                "Por esos abrazos tuyos que me hacen sentir en casa 🏠",
+                "Por tus ojitos tan hermosos 🌸",
+                "Porque cada día a tu lado es una nueva aventura maravillosa 🌟",
+                "Por cómo conviertes los momentos simples en recuerdos inolvidables 💝",
+                "Por tu forma tan linda de ver el mundo 💫",
+                "Porque me amas tal como soy, con todas mis imperfecciones 🥹",
+                "Porque nuestros silencios también son cómodos y llenos de paz 🕊️",
+                "Por la magia que traes a mi vida solo con existir ✨"
+            ];
+            
+            let frasesPendientes = [...frasesMotivos]; // Copia de frases para ir sacando
+            let contadorMotivos = 0;
+            
+            btnMotivo.addEventListener('click', function() {
+                // Si ya no hay frases pendientes, reiniciar
+                if (frasesPendientes.length === 0) {
+                    frasesPendientes = [...frasesMotivos];
+                    fraseMotivo.textContent = "🌟 ¡Ya viste todos! Pero aquí van de nuevo... 🌟";
+                    fraseMotivo.classList.add('nueva-frase');
+                    return;
+                }
+                
+                // Seleccionar índice aleatorio de las pendientes
+                const indiceAleatorio = Math.floor(Math.random() * frasesPendientes.length);
+                const fraseSeleccionada = frasesPendientes[indiceAleatorio];
+                
+                // Eliminar del array de pendientes
+                frasesPendientes.splice(indiceAleatorio, 1);
+                
+                // Actualizar contador
+                contadorMotivos++;
+                contadorClics.textContent = `Has descubierto ${contadorMotivos} motivo${contadorMotivos !== 1 ? 's' : ''} 💕`;
+                
+                // Mostrar frase con animación
+                fraseMotivo.textContent = fraseSeleccionada;
+                fraseMotivo.classList.remove('nueva-frase');
+                void fraseMotivo.offsetWidth;
+                fraseMotivo.classList.add('nueva-frase');
+                
+                // Mini confeti
+                const rect = btnMotivo.getBoundingClientRect();
+                crearConfeti(rect.left + rect.width / 2, rect.top);
+                
+                // Si era la última, avisar
+                if (frasesPendientes.length === 0) {
+                    setTimeout(() => {
+                        contadorClics.textContent += ' ✅ ¡Todos descubiertos! Presiona de nuevo para reiniciar';
+                    }, 1500);
+                }
+            });
+
+            // ======= 4. CORAZONES FLOTANTES =======
+            const corazonesContainer = document.getElementById('corazonesContainer');
+            const emojis = ['💕', '💖', '💗', '💝', '✨', '🌸', '🩷', '💫', '🕊️', '💐'];
+            
+            function crearCorazon() {
+                const corazon = document.createElement('span');
+                corazon.classList.add('corazon-flotante');
+                corazon.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                corazon.style.left = Math.random() * 100 + '%';
+                corazon.style.fontSize = (Math.random() * 20 + 12) + 'px';
+                corazon.style.animationDuration = (Math.random() * 10 + 12) + 's';
+                corazon.style.animationDelay = Math.random() * 8 + 's';
+                corazonesContainer.appendChild(corazon);
+                setTimeout(() => { if (corazon.parentNode) corazon.remove(); }, 25000);
+            }
+            
+            for (let i = 0; i < 8; i++) setTimeout(() => crearCorazon(), i * 400);
+            setInterval(() => { if (corazonesContainer.children.length < 15) crearCorazon(); }, 1500);
+
+            // ======= 5. CONFETI =======
+            function crearConfeti(x, y) {
+                const colores = ['#E8C4C8', '#E6E1F0', '#D4E8E1', '#F9E4E4', '#C9A96E', '#FDF8F4'];
+                for (let i = 0; i < 15; i++) {
+                    const confeti = document.createElement('div');
+                    confeti.style.cssText = `
+                        position: fixed; left: ${x}px; top: ${y}px;
+                        width: ${Math.random() * 10 + 5}px; height: ${Math.random() * 10 + 5}px;
+                        background: ${colores[Math.floor(Math.random() * colores.length)]};
+                        border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+                        z-index: 9999; pointer-events: none; opacity: 1;
+                        transition: all 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                    `;
+                    document.body.appendChild(confeti);
+                    requestAnimationFrame(() => {
+                        confeti.style.transform = `translate(${Math.random() * 200 - 100}px, ${Math.random() * -300 - 100}px) rotate(${Math.random() * 720}deg)`;
+                        confeti.style.opacity = '0';
+                    });
+                    setTimeout(() => { if (confeti.parentNode) confeti.remove(); }, 1500);
+                }
+            }
+
+            // ======= 6. ANIMACIÓN DE ENTRADA =======
+            const secciones = document.querySelectorAll('.seccion');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            
+            secciones.forEach(seccion => {
+                seccion.style.opacity = '0';
+                seccion.style.transform = 'translateY(30px)';
+                seccion.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(seccion);
+            });
+
+        });
+    </script>
+</body>
+</html>
